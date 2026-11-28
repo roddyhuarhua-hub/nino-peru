@@ -62,6 +62,13 @@ h3 { font-size: 1rem; margin: 18px 0 8px; }
   line-height: 28px; font-weight: 700; color: #191919; }
 .badge { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px;
   font-weight: 600; font-size: .9rem; color: #fff; }
+@media (max-width: 480px) {
+  .semana { gap: 4px; }
+  .dia { font-size: .68rem; padding: 6px 0; }
+  .dia b { font-size: .88rem; }
+  .dia .chip { width: 24px; height: 24px; line-height: 24px; font-size: .75rem; }
+}
+.dia > span:first-child { white-space: nowrap; }
 .hist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .hist div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .hist .n { font-size: 1.35rem; font-weight: 700; display: block; }
@@ -235,7 +242,8 @@ footer a, .aviso a { color: var(--accent); }
       h += `<span class="badge" style="background:${NIVELES[nmax].c};color:#191919">${NIVELES[nmax].i} Lo peor de la semana: ${NIVELES[nmax].t.toLowerCase()}</span>`;
       h += `<h3>Lluvia esperada por día</h3><div class="semana">` + PRON.dias.map((d, i) => {
         const n = p.nivel[i], c = n >= 0 ? NIVELES[n].c : "var(--lvx)";
-        return `<div class="dia" title="${n >= 0 ? NIVELES[n].t : ''}"><span>${nombreDia(d, i)}</span><span class="chip" style="background:${c}">${n >= 0 ? NIVELES[n].i : "–"}</span><b>${p.mm[i] ?? "–"}</b>mm<br><span style="color:var(--ink-2)">${p.prob[i] ?? "–"}%</span></div>`;
+        const nd = nombreDia(d, i);
+        return `<div class="dia" title="${n >= 0 ? NIVELES[n].t : ''}"><span>${innerWidth < 480 && nd === "Mañana" ? "Mañ." : nd}</span><span class="chip" style="background:${c}">${n >= 0 ? NIVELES[n].i : "–"}</span><b>${p.mm[i] ?? "–"}</b>mm<br><span style="color:var(--ink-2)">${p.prob[i] ?? "–"}%</span></div>`;
       }).join("") + `</div><p class="sub" style="margin-top:6px">mm = litros de agua por m². % = probabilidad de que llueva.</p>`;
       h += `<h3>¿Qué hacer?</h3><ul class="consejos">${CONSEJOS[Math.max(0, nmax)].map(c => `<li>${c}</li>`).join("")}</ul>`;
     }
