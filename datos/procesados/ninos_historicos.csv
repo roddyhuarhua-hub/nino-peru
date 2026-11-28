@@ -1,0 +1,5 @@
+evento,personas_afectadas,damnificados,fallecidos,viviendas_destruidas,viviendas_afectadas,puentes_destruidos,carreteras_destruidas_km,perdidas_usd_millones,fuente,nota
+1982-83,1267730,587120,512,,17345,,,1000,"OPS/MINSA, El Fenómeno El Niño 1997-1998 en Perú, cap. 11 (p. 236-237); Rocha (2007) El Meganiño 1982-83, p. 28","damnificados = personas que quedaron sin vivienda; 17 345 viviendas deterioradas o destruidas (Rocha); 8 500 muertes adicionales por efectos indirectos"
+1997-98,,549000,,,108000,59,884,1200-3498,"Rocha, El Meganiño 1997-98 (Cuadro 5, con datos del INDECI); pérdidas: INEI 1 200, CEPAL 1 409, CAF 3 498","cifras citadas de forma secundaria; verificar en el Compendio Estadístico del INDECI"
+2017 (Niño Costero),1249793,285964,156,37284,282899,498,3310,,"INDECI-SINPAD, temporada dic-2016 a may-2017, emergencias por lluvias (este repo)",""
+2023 (Niño costero y ciclón Yaku),702508,128386,70,50653,275067,659,1660,,"INDECI-SINPAD, temporada dic-2022 a may-2023, emergencias por lluvias (este repo)",""

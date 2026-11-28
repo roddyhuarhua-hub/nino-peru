@@ -1,0 +1,37 @@
+# Robot que actualiza el pronóstico de lluvias todos los días.
+# Corre a las 6:00 a. m. y 6:00 p. m. hora de Lima (11:00 y 23:00 UTC).
+# También se puede lanzar a mano: pestaña "Actions" > "Actualizar pronóstico" > "Run workflow".
+name: Actualizar pronóstico
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronostico
+  cancel-in-progress: false
+
+jobs:
+  pronostico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar pronóstico de Open-Meteo
+        run: python scripts/03_pronostico_lluvias.py
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/pronostico.json
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Pronóstico de lluvias $(TZ=America/Lima date +'%Y-%m-%d %H:%M')"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
